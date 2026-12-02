@@ -1,0 +1,42 @@
+@import "tailwindcss";
+
+@theme {
+  --color-desktop: #171511;
+  --color-window: #211d18;
+  --color-panel: #29231c;
+  --color-line: #544332;
+  --color-ink: #fbf2e5;
+  --color-muted: #d3c3af;
+  --color-accent: #ffbd63;
+  --animate-desktop-refresh: desktop-refresh 180ms ease-out;
+
+  @keyframes desktop-refresh {
+    from {
+      opacity: 0.45;
+    }
+
+    to {
+      opacity: 1;
+    }
+  }
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: var(--color-desktop);
+    color: var(--color-ink);
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: -2px;
+  }
+}

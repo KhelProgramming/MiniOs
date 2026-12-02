@@ -1,12 +1,5 @@
-import './App.css';
-import Taskbar from './components/Taskbar';
-import Workspace from './components/Workspace';
+import DesktopView from './features/desktop/DesktopView';
 
-export default function App(){
-  return (
-    <div className='Desktop'>
-      <Workspace/>
-      <Taskbar />
-    </div>
-  );
+export default function App() {
+  return <DesktopView />;
 }
