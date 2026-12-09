@@ -1,84 +1,68 @@
-import { FolderIcon } from '../../desktop/components/DesktopIcons';
+import { useRef, useState } from 'react';
+import { FolderIcon, ShellIcon } from '../../desktop/components/DesktopIcons';
 
-export function ProjectsWindow({ children, isVisible, windowRef }) {
+export function ProjectsWindow({ children, isVisible, windowRef, onMinimize, onClose }) {
+  const [isMaximized, setMaximized] = useState(false);
+  const [offset, setOffset] = useState({ x: 0, y: 0 });
+  const dragRef = useRef(null);
+
+  function startDrag(event) {
+    if (event.button !== 0 || isMaximized || event.target.closest('button')) return;
+    const rect = windowRef.current.getBoundingClientRect();
+    const bounds = windowRef.current.parentElement.getBoundingClientRect();
+    dragRef.current = {
+      pointer: event.pointerId,
+      startX: event.clientX, startY: event.clientY,
+      x: offset.x, y: offset.y,
+      left: bounds.left - rect.left, right: bounds.right - rect.right,
+      top: bounds.top - rect.top, bottom: bounds.bottom - rect.bottom,
+    };
+    event.currentTarget.setPointerCapture(event.pointerId);
+  }
+
+  function moveWindow(event) {
+    const drag = dragRef.current;
+    if (drag?.pointer !== event.pointerId) return;
+    setOffset({
+      x: drag.x + Math.max(drag.left, Math.min(drag.right, event.clientX - drag.startX)),
+      y: drag.y + Math.max(drag.top, Math.min(drag.bottom, event.clientY - drag.startY)),
+    });
+  }
+
+  function endDrag() {
+    dragRef.current = null;
+  }
+
+  function toggleMaximize() {
+    endDrag();
+    setMaximized(value => !value);
+  }
+
   return (
-    <section
-      ref={windowRef}
-      hidden={!isVisible}
-      tabIndex={-1}
-      aria-labelledby="projects-window-title"
-      className="absolute inset-x-2 top-2 bottom-2 z-10 flex flex-col overflow-hidden rounded-xl border border-line bg-window shadow-2xl outline-none md:inset-x-auto md:top-[8%] md:bottom-[2%] md:left-[clamp(4.5rem,8vw,8rem)] md:w-[min(78vw,66rem)]"
-    >
+    <section ref={windowRef} hidden={!isVisible} tabIndex={-1} aria-labelledby="projects-window-title"
+      className="explorer-window" data-maximized={isMaximized}
+      style={{ '--window-x': `${offset.x}px`, '--window-y': `${offset.y}px` }}>
+      <header className="explorer-titlebar"
+        onPointerDown={startDrag} onPointerMove={moveWindow}
+        onLostPointerCapture={endDrag}
+        onDoubleClick={event => {
+          if (!event.target.closest('button')) toggleMaximize();
+        }}>
+        <h1 id="projects-window-title"><FolderIcon /> File Explorer</h1>
+        <div className="explorer-window-actions">
+          <button type="button" aria-label="Minimize Projects" onClick={onMinimize}>
+            <ShellIcon name="minimize" />
+          </button>
+          <button type="button" aria-label={isMaximized ? 'Restore Projects window' : 'Maximize Projects'}
+            onClick={toggleMaximize}>
+            <ShellIcon name={isMaximized ? 'restore' : 'maximize'} />
+          </button>
+          <button type="button" className="explorer-close" aria-label="Close Projects" onClick={onClose}>
+            <ShellIcon name="close" />
+          </button>
+        </div>
+      </header>
       {children}
     </section>
   );
 }
-
-ProjectsWindow.Header = function Header({ onMinimize, onClose }) {
-  return (
-    <header className="flex shrink-0 items-center justify-between border-b border-line px-3 py-1 sm:px-4">
-      <h1 id="projects-window-title" className="flex items-center gap-2 text-sm font-semibold sm:text-base">
-        <FolderIcon className="size-5 text-accent" />
-        Projects
-      </h1>
-      <div className="flex gap-1">
-        <button
-          type="button"
-          aria-label="Minimize Projects"
-          className="size-8 rounded-md text-lg hover:bg-panel"
-          onClick={onMinimize}
-        >
-          −
-        </button>
-        <button
-          type="button"
-          aria-label="Close Projects"
-          className="size-8 rounded-md text-lg hover:bg-panel"
-          onClick={onClose}
-        >
-          ×
-        </button>
-      </div>
-    </header>
-  );
-};
-
-ProjectsWindow.Sidebar = function Sidebar({
-  categories, activeCategoryId, projects, activeProjectId, onCategoryChange, onProjectChange,
-}) {
-  return (
-    <nav
-      aria-label="Project categories"
-      className="shrink-0 overflow-auto border-b border-line bg-panel/40 p-2 md:w-41 md:border-r md:border-b-0"
-    >
-      <div className="flex flex-wrap gap-1 md:block md:space-y-1">
-        {categories.map(category => (
-          <button
-            key={category.id}
-            type="button"
-            aria-pressed={activeCategoryId === category.id}
-            className="rounded-md px-2.5 py-1.5 text-left text-xs font-medium hover:bg-panel aria-pressed:bg-accent/15 aria-pressed:text-accent sm:text-sm md:block md:w-full"
-            onClick={() => onCategoryChange(category.id)}
-          >
-            {category.label}
-          </button>
-        ))}
-      </div>
-
-      <ul aria-label="Projects in category" className="mt-2 flex flex-wrap gap-1 border-t border-line pt-2 md:block md:space-y-1">
-        {projects.map(project => (
-          <li key={project.id}>
-            <button
-              type="button"
-              aria-current={activeProjectId === project.id ? 'true' : undefined}
-              className="rounded-md px-2.5 py-1.5 text-left text-xs text-muted hover:bg-panel aria-[current=true]:bg-panel aria-[current=true]:text-ink sm:text-sm md:w-full"
-              onClick={() => onProjectChange(project.id)}
-            >
-              {project.title}
-            </button>
-          </li>
-        ))}
-      </ul>
-    </nav>
-  );
-};
