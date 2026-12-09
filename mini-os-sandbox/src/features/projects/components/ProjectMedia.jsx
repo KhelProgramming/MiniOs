@@ -15,7 +15,7 @@ export function ProjectMedia({ project, isVisible }) {
   }, [isVisible]);
 
   return (
-    <div className="mt-3 grid items-start gap-3 min-[700px]:grid-cols-[minmax(0,1fr)_8rem] xl:grid-cols-[minmax(0,1fr)_12rem]">
+    <div className="mt-3 grid items-start gap-3">
       <div className="min-w-0">
         {isShowingDemo ? (
           <video
@@ -58,7 +58,7 @@ export function ProjectMedia({ project, isVisible }) {
         {images.length > 0 && (
           <>
             <h3 className="mb-1.5 text-xs font-semibold sm:text-sm">{galleryLabel}</h3>
-            <div className="grid grid-cols-2 gap-1.5 min-[700px]:grid-cols-1">
+            <div className="grid grid-cols-2 gap-1.5">
               {images.map((image, index) => (
                 <button
                   key={image.src}
@@ -67,7 +67,7 @@ export function ProjectMedia({ project, isVisible }) {
                   className="min-w-0 overflow-hidden rounded-lg border border-line bg-desktop text-left hover:border-accent aria-pressed:border-accent"
                   onClick={() => setSelectedImageIndex(index)}
                 >
-                  <img className="h-12 w-full object-contain md:max-xl:h-10 xl:h-20" src={image.src} alt="" loading="lazy" />
+                  <img className="h-12 w-full object-contain xl:h-16" src={image.src} alt="" loading="lazy" />
                   <span className="block border-t border-line px-1.5 py-1 text-xs">{image.label}</span>
                 </button>
               ))}
