@@ -1,5 +1,48 @@
 .explorer-window[data-compact="true"]:has(> .about-notebook) {
-  --window-height: min(380px, calc(100% - 28px));
+  --window-height: min(460px, calc(100% - 28px));
+}
+
+.about-chapter {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid #d9cdb0;
+}
+
+.about-entry .about-period {
+  margin-bottom: 4px;
+  color: #545936;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.about-chapter h3 {
+  margin-bottom: 8px;
+  font: 600 22px/1.18 Georgia, serif;
+}
+
+.about-excerpt {
+  margin-top: 10px;
+  border: 1px solid #d9cdb0;
+  border-radius: 4px;
+  background: #fffaf0;
+}
+
+.about-excerpt summary {
+  padding: 8px 10px;
+  color: #545936;
+  font-size: 13px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.about-excerpt pre {
+  margin: 0;
+  padding: 10px;
+  border-top: 1px solid #d9cdb0;
+  font: 12px/1.5 Consolas, monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 
 .about-notebook {
