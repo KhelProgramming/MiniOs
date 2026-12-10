@@ -7,6 +7,7 @@ import { DesktopMenu } from './components/DesktopMenu';
 import { Taskbar } from './components/Taskbar';
 import { useDesktopSound } from './hooks/useDesktopSound';
 import '../../App.css';
+import AboutView from '../about/AboutView';
 
 const shutdownSteps = [
   'Closing open windows…',
@@ -19,6 +20,7 @@ const desktopApps = [
   { id: 'files', name: 'Files', title: 'File Explorer', label: 'Files', icon: 'folder', View: ProjectsView },
   { id: 'browser', name: 'Browser', title: 'Browser', label: 'Browser', icon: 'browser', View: BrowserView },
   { id: 'credits', name: 'Credits', title: 'Credits', label: 'Credits', icon: 'credits', View: CreditsView },
+  { id: 'about', name: 'About', title: 'About', label: 'About', icon: 'notebook', View: AboutView },
 ];
 
 function ShutdownScreen({ onFinish }) {
