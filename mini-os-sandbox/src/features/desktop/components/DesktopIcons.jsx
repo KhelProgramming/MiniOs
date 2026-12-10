@@ -30,6 +30,24 @@ export function FolderIcon({ className }) {
 export function DesktopAppIcon({ name }) {
   if (name === 'folder') return <FolderIcon className="shell-folder-icon" />;
 
+  if (name === 'notebook') {
+    return (
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 32 32"
+        fill="none"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+      >
+        <rect x="7" y="4" width="19" height="24" rx="3" fill="#f8f1df" stroke="#545936" />
+        <path
+          d="M11 4v24M15 12h7m-7 4h7m-7 4h5M5 10h4m-4 6h4m-4 6h4"
+          stroke="#545936"
+        />
+      </svg>
+    );
+  }
+
   if (name === 'browser') {
     return (
       <svg aria-hidden="true" viewBox="0 0 32 32" fill="none" stroke="#2863b6" strokeWidth="2">
