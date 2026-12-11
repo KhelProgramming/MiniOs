@@ -1,3 +1,5 @@
+import arcadeIcon from '../../projects/arcade-media/icon-p.png';
+
 export function MiniOsIcon({ className }) {
   return (
     <svg aria-hidden="true" className={className} viewBox="0 0 32 32" fill="currentColor">
@@ -28,22 +30,19 @@ export function FolderIcon({ className }) {
 }
 
 export function DesktopAppIcon({ name }) {
-  if (name === 'folder') return <FolderIcon className="shell-folder-icon" />;
+  if (name === 'arcade') {
+    return <img src={arcadeIcon} alt="" width={22} height={22} className="arcade-app-icon" />;
+  }
+
+  if (name === 'folder') {
+    return <FolderIcon className="shell-folder-icon" />;
+  }
 
   if (name === 'notebook') {
     return (
-      <svg
-        aria-hidden="true"
-        viewBox="0 0 32 32"
-        fill="none"
-        strokeWidth="1.6"
-        strokeLinecap="round"
-      >
+      <svg aria-hidden="true" viewBox="0 0 32 32" fill="none" strokeWidth="1.6" strokeLinecap="round">
         <rect x="7" y="4" width="19" height="24" rx="3" fill="#f8f1df" stroke="#545936" />
-        <path
-          d="M11 4v24M15 12h7m-7 4h7m-7 4h5M5 10h4m-4 6h4m-4 6h4"
-          stroke="#545936"
-        />
+        <path d="M11 4v24M15 12h7m-7 4h7m-7 4h5M5 10h4m-4 6h4" stroke="#545936" />
       </svg>
     );
   }
@@ -59,8 +58,19 @@ export function DesktopAppIcon({ name }) {
   }
 
   return (
-    <svg aria-hidden="true" viewBox="0 0 32 32" fill="none" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M8 3h11l7 7v17a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z" fill="#fff" stroke="#52677e" />
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 32 32"
+      fill="none"
+      strokeWidth="1.6"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path
+        d="M8 3h11l7 7v17a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"
+        fill="#fff"
+        stroke="#52677e"
+      />
       <path d="M19 3v7h7" fill="#e4effc" stroke="#52677e" />
       {name === 'project'
         ? <path d="m13 15-3 3 3 3m6-6 3 3-3 3m-2-7-2 8" stroke="#185cb9" />
@@ -92,8 +102,16 @@ const shellPaths = {
 
 export function ShellIcon({ name, className }) {
   return (
-    <svg aria-hidden="true" className={className} viewBox="0 0 24 24" fill="none"
-      stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+    <svg
+      aria-hidden="true"
+      className={className}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.6"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
       <path d={shellPaths[name]} />
     </svg>
   );
