@@ -8,6 +8,7 @@ import { Taskbar } from './components/Taskbar';
 import { useDesktopSound } from './hooks/useDesktopSound';
 import '../../App.css';
 import AboutView from '../about/AboutView';
+import ArcadeView from '../projects/ArcadeView';
 
 const shutdownSteps = [
   'Closing open windows…',
@@ -16,7 +17,7 @@ const shutdownSteps = [
 ];
 
 const desktopApps = [
-  { id: 'projects', name: 'Projects', title: 'Project.html', label: 'Project.html', icon: 'project', View: ProjectsView },
+  { id: 'projects', name: 'Projects', title: 'Project Arcade', label: 'Projects', icon: 'arcade', View: ArcadeView },
   { id: 'files', name: 'Files', title: 'File Explorer', label: 'Files', icon: 'folder', View: ProjectsView },
   { id: 'browser', name: 'Browser', title: 'Browser', label: 'Browser', icon: 'browser', View: BrowserView },
   { id: 'credits', name: 'Credits', title: 'Credits', label: 'Credits', icon: 'credits', View: CreditsView },
@@ -220,6 +221,7 @@ export default function DesktopView() {
         {desktopApps.filter(app => windows.open.includes(app.id)).map(app => (
           <app.View key={app.id} title={app.title} icon={app.icon}
             isVisible={isAwake && windows.active === app.id}
+            {...(app.id === 'projects' && { areClickSoundsEnabled, toggleClickSounds })}
             onMinimize={() => hideApp(app.id)}
             onClose={() => hideApp(app.id, true)} />
         ))}
