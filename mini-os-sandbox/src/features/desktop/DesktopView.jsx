@@ -1,14 +1,13 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import wallpaper from './forest-canopy.avif';
-import ProjectsView from '../projects/ProjectsView';
-import { BrowserView, CreditsView } from './components/DesktopApps';
+import AboutView from '../about/AboutView';
+import ArcadeView from '../projects/ArcadeView';
+import { CreditsView } from './components/DesktopApps';
 import { DesktopAppIcon, MiniOsIcon, ShellIcon } from './components/DesktopIcons';
 import { DesktopMenu } from './components/DesktopMenu';
 import { Taskbar } from './components/Taskbar';
 import { useDesktopSound } from './hooks/useDesktopSound';
 import '../../App.css';
-import AboutView from '../about/AboutView';
-import ArcadeView from '../projects/ArcadeView';
 
 const shutdownSteps = [
   'Closing open windows…',
@@ -17,11 +16,9 @@ const shutdownSteps = [
 ];
 
 const desktopApps = [
-  { id: 'projects', name: 'Projects', title: 'Project Arcade', label: 'Projects', icon: 'arcade', View: ArcadeView },
-  { id: 'files', name: 'Files', title: 'File Explorer', label: 'Files', icon: 'folder', View: ProjectsView },
-  { id: 'browser', name: 'Browser', title: 'Browser', label: 'Browser', icon: 'browser', View: BrowserView },
-  { id: 'credits', name: 'Credits', title: 'Credits', label: 'Credits', icon: 'credits', View: CreditsView },
   { id: 'about', name: 'About', title: 'About', label: 'About', icon: 'notebook', View: AboutView },
+  { id: 'projects', name: 'Projects', title: 'Project Arcade', label: 'Projects', icon: 'arcade', View: ArcadeView },
+  { id: 'credits', name: 'Credits', title: 'Credits', label: 'Credits', icon: 'credits', View: CreditsView },
 ];
 
 function ShutdownScreen({ onFinish }) {
