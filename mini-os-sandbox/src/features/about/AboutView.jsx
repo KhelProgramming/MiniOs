@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react';
 import { DesktopWindow } from '../desktop/components/DesktopWindow';
 import portrait from './khel.webp';
 import './AboutView.css';
@@ -10,16 +11,43 @@ const branchManagerExcerpt = `struct Branches
 }; // linklist naman ini para sa mga branches.`;
 
 export default function AboutView(props) {
+  const notebookRef = useRef(null);
+
+  useEffect(() => {
+    if (window.parent === window) return;
+
+    const notebook = notebookRef.current;
+
+    function handleWheel(event) {
+      if (event.ctrlKey || event.shiftKey || !event.cancelable || event.defaultPrevented) return;
+
+      const { deltaMode, deltaX, deltaY } = event;
+      if (!deltaY || Math.abs(deltaX) > Math.abs(deltaY)) return;
+      if (notebook.scrollHeight <= notebook.clientHeight) return;
+
+      let distance = deltaY;
+      if (deltaMode === WheelEvent.DOM_DELTA_LINE) distance *= 26;
+      if (deltaMode === WheelEvent.DOM_DELTA_PAGE) distance *= notebook.clientHeight;
+
+      event.preventDefault();
+      notebook.scrollTop += distance;
+    }
+
+    // Handle wheel scrolling explicitly inside the transformed monitor iframe.
+    notebook.addEventListener('wheel', handleWheel, { passive: false });
+    return () => notebook.removeEventListener('wheel', handleWheel);
+  }, []);
+
   return (
     <DesktopWindow {...props} compact>
-      <article className="about-notebook" tabIndex={0} aria-label="About Michael Rey Belga">
+      <article
+        ref={notebookRef}
+        className="about-notebook"
+        tabIndex={0}
+        aria-label="About Michael Rey Belga"
+      >
         <figure className="about-portrait">
-          <img
-            src={portrait}
-            alt="Portrait of Michael Rey Belga"
-            width={2048}
-            height={2048}
-          />
+          <img src={portrait} alt="Portrait of Michael Rey Belga" width={2048} height={2048} />
           <figcaption>
             <strong>Michael Rey Belga</strong>
             <span>Computer Science student<br />Bicol University</span>
@@ -72,6 +100,18 @@ export default function AboutView(props) {
               I’m drawn to the web because I want somebody to be able to open what I built and use it to solve
               a real problem. I still have a lot to learn as a web developer, and now I know what I want to do
               with those skills.
+            </p>
+          </section>
+          <section className="about-chapter">
+            <p className="about-period">June–July 2026</p>
+            <h3>Albay Electric Cooperative</h3>
+            <p>
+              During my software development internship, I built a camera-based attendance system as an individual
+              project. I connected a Python recognition service to a Node.js backend and a React dashboard so staff
+              could see entry and exit events and review the saved attendance records.
+            </p>
+            <p>
+              <a href="?view=portfolio#aleco" target="_blank" rel="noreferrer">Read the ALECO case study</a>
             </p>
           </section>
         </div>
