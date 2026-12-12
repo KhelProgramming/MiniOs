@@ -34,6 +34,22 @@ export function DesktopAppIcon({ name }) {
     );
   }
 
+  if (name === 'contact') {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 32 32"
+      fill="none"
+      stroke="#34585e"
+      strokeWidth="1.6"
+      strokeLinejoin="round"
+    >
+      <rect x="4" y="7" width="24" height="18" rx="3" fill="#e4f1ed" />
+      <path d="m6 10 10 8 10-8" />
+    </svg>
+    );
+  }
+
   return (
     <svg aria-hidden="true" viewBox="0 0 32 32" fill="none" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
       <path d="M8 3h11l7 7v17a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z" fill="#fff" stroke="#52677e" />
