@@ -171,3 +171,23 @@
   .project-icon:focus-visible { outline: 2px solid var(--token); outline-offset: 2px; }
   .loading-scene h2:focus, .level-header h2:focus { outline: none; }
 }
+
+.project-arcade {
+  .project-icon-label { display: none; }
+  .arcade-case-details { margin-top: 12px; padding: 10px 12px; background: #15142ae9; border: 1px solid #a584b6; }
+  .arcade-case-details summary { cursor: pointer; font-weight: 700; color: var(--accent); }
+  .arcade-direct-link { justify-self: start; margin-top: 9px; font-size: 13px; }
+  .arcade-direct-link, .console a, .project-details a { color: #ffe3a8; text-decoration: underline; text-underline-offset: 3px; }
+  .console p a { margin-inline-start: 8px; white-space: nowrap; }
+  .project-details { margin-top: 10px; font: 14px/1.55 system-ui, sans-serif; }
+  .project-workflow, .project-facts { display: grid; gap: 8px; margin-bottom: 12px; }
+  .project-workflow { grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); padding-left: 0; }
+  .project-workflow li { padding: 8px; background: #292342; }
+  .project-workflow strong, .project-workflow span { display: block; }
+  .project-facts dt { color: var(--accent); font-weight: 700; }
+
+  @media (pointer: coarse), (max-width: 520px) {
+    .project-icon { aspect-ratio: auto; min-height: 44px; }
+    .project-icon-label { display: block; padding: 2px 0; color: #fff3dc; text-align: center; overflow-wrap: anywhere; font: 650 11px/1.15 system-ui, sans-serif; }
+  }
+}
