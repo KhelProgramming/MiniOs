@@ -1,0 +1,34 @@
+body:has(.portfolio-reader) { overflow: auto; color-scheme: light; background: #f3f0e7; color: #282f29; }
+.portfolio-reader { width: min(100% - 32px, 1040px); margin-inline: auto; padding: 14px 0 45px; font: 16px/1.55 system-ui, sans-serif; }
+.portfolio-reader h1, .portfolio-reader h2 { font-family: Georgia, serif; line-height: 1.1; }
+.portfolio-reader h1 { font-size: clamp(36px, 6vw, 64px); }
+.portfolio-reader h2 { font-size: clamp(28px, 4vw, 42px); margin-bottom: 8px; }
+.portfolio-reader h3 { font-weight: 700; margin-top: 14px; }
+.portfolio-reader p { margin-block: 4px 9px; }
+.portfolio-reader a { color: #235245; text-decoration: underline; text-underline-offset: 3px; }
+.portfolio-reader-header { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; border-bottom: 1px solid #cdcbbd; padding: 4px 0 13px; font-weight: 650; }
+.portfolio-reader-header nav, .portfolio-cases { display: flex; gap: 10px 16px; flex-wrap: wrap; }
+.portfolio-reader section { margin-top: 30px; }
+.portfolio-reader article { background: #fffaf0; border: 1px solid #d4d1c5; border-radius: 8px; padding: clamp(14px, 3vw, 24px); margin: 18px 0; }
+.portfolio-case-header { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; align-items: start; }
+.portfolio-case-header img, .portfolio-case-header video { width: 100%; height: auto; max-height: 260px; object-fit: contain; aspect-ratio: 16 / 9; background: #272d2e; }
+.portfolio-case-header figcaption, .portfolio-project-type, .portfolio-cases li { font-size: .87rem; color: #515e55; }
+.portfolio-reader .project-workflow { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 175px), 1fr)); gap: 8px; }
+.portfolio-reader .project-workflow li { background: #edf0e4; padding: 8px; }
+.portfolio-reader .project-workflow strong, .portfolio-reader .project-workflow span { display: block; }
+.portfolio-reader .project-facts { display: grid; gap: 10px; margin-block: 13px; }
+.portfolio-reader .project-facts dt { font-weight: 700; }
+.portfolio-reader .portfolio-resume button { padding: 8px 12px; color: #fff; background: #254e42; border-radius: 4px; }
+
+@media (max-width: 600px) {
+  .portfolio-case-header { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media print {
+  body:has(.portfolio-reader) { background: #fff; color: #111; }
+  .portfolio-reader { width: 100%; padding: 0; }
+  .portfolio-reader-header,
+  .portfolio-reader #work,
+  .portfolio-reader #contact,
+  .portfolio-resume button { display: none; }
+}
