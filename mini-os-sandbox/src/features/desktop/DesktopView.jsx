@@ -7,43 +7,39 @@ import { DesktopAppIcon, MiniOsIcon, ShellIcon } from './components/DesktopIcons
 import { DesktopMenu } from './components/DesktopMenu';
 import { Taskbar } from './components/Taskbar';
 import { useDesktopSound } from './hooks/useDesktopSound';
+import { BlenderJourneyView } from './components/BlenderJourneyView';
 import '../../App.css';
-
-const shutdownSteps = [
-  'Closing open windows…',
-  'Powering down the workspace…',
-  'Opening a fresh session…',
-];
 
 const desktopApps = [
   { id: 'projects', name: 'Projects', title: 'Project Arcade', label: 'Projects', icon: 'arcade', View: ArcadeView },
   { id: 'about', name: 'About', title: 'About', label: 'About', icon: 'notebook', View: AboutView },
   { id: 'contact', name: 'Contact', title: 'Contact', label: 'Contact', icon: 'contact', View: ContactView },
   { id: 'credits', name: 'Credits', title: 'Credits', label: 'Credits', icon: 'credits', View: CreditsView },
+  {
+  id: 'blender-journey',
+  name: 'Blender Journey',
+  title: 'Blender Journey',
+  label: 'Blender Journey',
+  icon: 'blender-journey',
+  View: BlenderJourneyView,
+},
 ];
 
 function ShutdownScreen({ onFinish }) {
-  const [visibleSteps, setVisibleSteps] = useState(1);
   const screenRef = useRef(null);
 
   useEffect(() => {
-    screenRef.current?.focus();
+    screenRef.current?.focus({ preventScroll: true });
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const timers = reducedMotion ? [] : [
-      window.setTimeout(() => setVisibleSteps(2), 430),
-      window.setTimeout(() => setVisibleSteps(3), 1050),
-    ];
-    timers.push(window.setTimeout(onFinish, reducedMotion ? 650 : 2150));
-    return () => timers.forEach(timer => window.clearTimeout(timer));
+    const timer = window.setTimeout(onFinish, reducedMotion ? 650 : 2000);
+    return () => window.clearTimeout(timer);
   }, [onFinish]);
 
   return (
     <section ref={screenRef} tabIndex={-1} className="shell-power-screen shell-shutdown" aria-label="Shutting down MiniOs">
-      <div className="shell-shutdown-console" role="status">
-        <h1><MiniOsIcon /> MiniOs</h1>
-        {shutdownSteps.slice(0, visibleSteps).map(step => (
-          <p key={step}><span aria-hidden="true">›</span> {step}</p>
-        ))}
+      <div className="shell-shutdown-status" role="status">
+        <span className="shell-shutdown-spinner" aria-hidden="true" />
+        <h1>Shutting down</h1>
       </div>
     </section>
   );
@@ -66,6 +62,10 @@ export default function DesktopView() {
   const taskbarButtons = useRef({});
   const isAwake = powerState === 'awake';
   const wakeDesktop = useCallback(() => setPowerState('awake'), []);
+  const finishShutdown = useCallback(() => {
+    setPowerState('off');
+    if (window.parent !== window) window.parent.postMessage('minios:powered-off', '*');
+  }, []);
   const { areClickSoundsEnabled, toggleClickSounds, playClick } = useDesktopSound();
 
   useEffect(() => {
@@ -82,7 +82,7 @@ export default function DesktopView() {
   }, []);
 
   useEffect(() => {
-    if (powerState === 'sleeping') powerButtonRef.current?.focus();
+    if (powerState === 'sleeping' || powerState === 'off') powerButtonRef.current?.focus();
     if (isAwake && document.activeElement === document.body) desktopRef.current?.focus({ preventScroll: true });
   }, [powerState, isAwake]);
 
@@ -246,7 +246,14 @@ export default function DesktopView() {
           </button>
         </section>
       )}
-      {powerState === 'shuttingDown' && <ShutdownScreen onFinish={wakeDesktop} />}
+      {powerState === 'shuttingDown' && <ShutdownScreen onFinish={finishShutdown} />}
+      {powerState === 'off' && (
+        <section className="shell-power-screen shell-power-off" aria-label="MiniOs is off">
+          <button type="button" ref={powerButtonRef} className="shell-power-button" onClick={wakeDesktop}>
+            <ShellIcon name="power" /> Power on
+          </button>
+        </section>
+      )}
 
       {menuPosition && (
         <DesktopMenu

@@ -25,6 +25,20 @@ export function DesktopAppIcon({ name }) {
     return <img src={arcadeIcon} alt="" width={22} height={22} className="arcade-app-icon" />;
   }
 
+  if (name === 'blender-journey') {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 32 32" fill="none">
+      <rect x="3" y="3" width="26" height="26" rx="6" fill="#29334a" />
+      <path
+        d="m16 7 8 4.5v9L16 25l-8-4.5v-9L16 7Zm-8 4.5 8 4.5 8-4.5M16 16v9"
+        stroke="#f1b372"
+        strokeWidth="1.6"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+  }
+
   if (name === 'notebook') {
     return (
       <svg aria-hidden="true" viewBox="0 0 32 32" fill="none" strokeWidth="1.6" strokeLinecap="round">
@@ -75,6 +89,8 @@ const shellPaths = {
   maximize: 'M5 5h14v14H5z',
   restore: 'M7 6V3h14v14h-3M3 7h14v14H3z',
   close: 'm6 6 12 12m0-12L6 18',
+  email: 'M5 5h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Zm-2 3 9 6 9-6',
+  resume: 'M6 3h8l4 4v14H6zm8 0v5h4M9 12h6m-6 4h6',
 };
 
 export function ShellIcon({ name, className }) {
