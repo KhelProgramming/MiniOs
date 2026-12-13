@@ -15,6 +15,63 @@ const cues = {
   tick: [440],
 };
 
+function ScreenshotViewer({ image }) {
+  const dialog = useRef(null);
+
+  async function open() {
+    const viewer = dialog.current;
+    const page = document.documentElement;
+
+    if (window.parent !== window && document.fullscreenEnabled && page.requestFullscreen) {
+      await page.requestFullscreen().catch(() => {});
+    }
+
+    if (viewer.isConnected && !viewer.open) viewer.showModal();
+  }
+
+  function close() {
+    const viewer = dialog.current;
+
+    if (window.parent !== window && document.fullscreenElement === document.documentElement) {
+      void document.exitFullscreen().catch(() => {});
+    }
+
+    viewer.close();
+  }
+
+  return (
+    <>
+      <button
+        className="screenshot-preview"
+        type="button"
+        onClick={open}
+        aria-label={`Enlarge screenshot — ${image.label}`}
+      >
+        <img src={image.src} alt={image.alt} />
+        <span>Enlarge screenshot</span>
+      </button>
+
+      <dialog
+        ref={dialog}
+        className="screenshot-viewer"
+        aria-label={image.label}
+        onCancel={event => {
+          event.preventDefault();
+          close();
+        }}
+      >
+        <header className="screenshot-viewer-toolbar">
+          <strong>{image.label}</strong>
+          <button type="button" onClick={close}>Close preview</button>
+        </header>
+        <div className="screenshot-viewer-scroll">
+          <img src={image.src} alt={image.alt} />
+        </div>
+      </dialog>
+    </>
+  );
+}
+
 export default function ArcadeView({ isVisible, title, icon, onMinimize, onClose, areClickSoundsEnabled, toggleClickSounds }) {
   const [current, setCurrent] = useState(null);
   const [loading, setLoading] = useState(false);
@@ -118,7 +175,7 @@ export default function ArcadeView({ isVisible, title, icon, onMinimize, onClose
   return (
     <DesktopWindow title={title} icon={icon} isVisible={isVisible} onMinimize={onMinimize} onClose={onClose}>
       <div className="project-arcade" onKeyDown={event => {
-        if (event.key === 'Escape' && current && !document.fullscreenElement) {
+        if (event.key === 'Escape' && current && !event.target.closest('dialog') && !document.fullscreenElement) {
           event.preventDefault();
           event.stopPropagation();
           back();
@@ -161,7 +218,7 @@ export default function ArcadeView({ isVisible, title, icon, onMinimize, onClose
                       <figure className="playback">
                         {isPlaying ? <video ref={video} src={demo.src} poster={demo.poster} aria-label={demo.label}
                           controls playsInline autoPlay muted loop={demo.loop} onError={() => setShowDemo(false)} />
-                          : <img src={shot.src} alt={shot.alt} />}
+                          : <ScreenshotViewer key={shot.src} image={shot} />}
                       </figure>
                       <nav className="level-tabs" aria-label="Project screenshots">
                         {current.images.map((image, index) => (
