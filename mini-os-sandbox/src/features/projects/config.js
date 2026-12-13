@@ -1,8 +1,5 @@
 import alecoLedger from './media/aleco-ledger.webp';
-import alecoLedgerDemo from './media/aleco-ledger-demo.webm';
-import alecoLedgerPoster from './media/aleco-ledger-poster.webp';
 import alecoStatus from './media/aleco-personnel-status.webp';
-import mobilePortfolio from './media/mobile-portfolio.png';
 import quickMartCheckout from './media/quickmart-checkout.webp';
 import quickMartReceipt from './media/quickmart-receipt.webp';
 import quickMartSales from './media/quickmart-sales-history.webp';
@@ -35,14 +32,6 @@ export const PROJECTS = [
     ],
   },
   {
-    id: 'mobile-portfolio',
-    title: '3D Mobile Portfolio',
-    description: 'An Expo and React Native portfolio built around an interactive 3D scene.',
-    images: [
-      { src: mobilePortfolio, label: '3D scene', alt: 'The mobile portfolio showing its rendered 3D scene' },
-    ],
-  },
-  {
     id: 'touch',
     title: 'Touch',
     description: 'A hand gesture mouse and keyboard that combines MediaPipe tracking with a trained gesture classifier.',
@@ -56,12 +45,6 @@ export const PROJECTS = [
     id: 'aleco',
     title: 'ALECO Attendance',
     description: 'An attendance system that uses cameras to recognize personnel and records entries and exits in a React dashboard.',
-    demo: {
-      src: alecoLedgerDemo,
-      poster: alecoLedgerPoster,
-      label: 'Filtering the ALECO attendance ledger with sample records',
-      loop: true,
-    },
     images: [
       { src: alecoStatus, label: 'Personnel status', alt: 'ALECO’s facility roster showing sample personnel inside and outside' },
       { src: alecoLedger, label: 'Attendance ledger', alt: 'ALECO’s attendance ledger with sample entry and exit records' },
