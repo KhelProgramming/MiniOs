@@ -40,12 +40,7 @@ export default function AboutView(props) {
 
   return (
     <DesktopWindow {...props} compact>
-      <article
-        ref={notebookRef}
-        className="about-notebook"
-        tabIndex={0}
-        aria-label="About Michael Rey Belga"
-      >
+      <article ref={notebookRef} className="about-notebook" tabIndex={0} aria-label="About Michael Rey Belga">
         <figure className="about-portrait">
           <img src={portrait} alt="Portrait of Michael Rey Belga" width={2048} height={2048} />
           <figcaption>
@@ -53,7 +48,6 @@ export default function AboutView(props) {
             <span>Computer Science student<br />Bicol University</span>
           </figcaption>
         </figure>
-
         <div className="about-entry">
           <time dateTime="2023">2023</time>
           <h2>How I found what I wanted to build</h2>
@@ -110,9 +104,7 @@ export default function AboutView(props) {
               project. I connected a Python recognition service to a Node.js backend and a React dashboard so staff
               could see entry and exit events and review the saved attendance records.
             </p>
-            <p>
-              <a href="?view=portfolio#aleco" target="_blank" rel="noreferrer">Read the ALECO case study</a>
-            </p>
+            <p>Read the ALECO Attendance case study in Project Arcade.</p>
           </section>
         </div>
       </article>
