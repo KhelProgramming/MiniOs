@@ -1,36 +1,14 @@
 import { DesktopWindow } from './DesktopWindow';
 
+const resumeUrl = `${import.meta.env.BASE_URL}Michael-Rey-Belga-Resume.pdf`;
+
 const references = [
-  [
-    'Henry Heffernan’s portfolio',
-    'https://henryheffernan.com/',
-    'The desk-to-monitor interaction, the desktop as a place to explore, and tactile mouse sounds.',
-  ],
-  [
-    'Soo-ah’s Room Folio',
-    'https://threejs-journey.com/selection/soo-ah-room-folio',
-    'The starting reference for modeling my room and the inspiration for the gradual day-to-night lighting.',
-  ],
-  [
-    'Jesse’s Ramen',
-    'https://www.jesse-zhou.com/',
-    'How a space can introduce its creator and present its credits.',
-  ],
-  [
-    'Bruno Simon’s portfolio',
-    'https://bruno-simon.com/',
-    'Room materials, shadows, and controls that help visitors recover if they get stuck.',
-  ],
-  [
-    'Idan Agam’s interactive portfolio',
-    'https://idanagamsde.vercel.app/notes/accessible-webgl-portfolio',
-    'Keyboard access, reduced motion, and a direct path to the work.',
-  ],
-  [
-    'Way to Go',
-    'https://www.a-way-to-go.com/epk/index.html',
-    'Vincent Morisset and collaborators’ use of outdoor sound, especially insects at night.',
-  ],
+  ['Henry Heffernan’s portfolio', 'https://henryheffernan.com/', 'The desk-to-monitor interaction, the desktop as a place to explore, and tactile mouse sounds.'],
+  ['Soo-ah’s Room Folio', 'https://threejs-journey.com/selection/soo-ah-room-folio', 'The starting reference for modeling my room and the inspiration for the gradual day-to-night lighting.'],
+  ['Jesse’s Ramen', 'https://www.jesse-zhou.com/', 'How a space can introduce its creator and present its credits.'],
+  ['Bruno Simon’s portfolio', 'https://bruno-simon.com/', 'Room materials, shadows, and controls that help visitors recover if they get stuck.'],
+  ['Idan Agam’s interactive portfolio', 'https://idanagamsde.vercel.app/notes/accessible-webgl-portfolio', 'Keyboard access and reduced motion in an interactive portfolio.'],
+  ['Way to Go', 'https://www.aatoaa.com/waytogo', 'Vincent Morisset and collaborators’ use of outdoor sound, especially insects at night.'],
   ['Daniel’s Architect', null, 'A visual reference for model detail and surface textures.'],
 ];
 
@@ -43,8 +21,8 @@ export function ContactView(props) {
         <ul className="desktop-info-links">
           <li><a href="mailto:belgamichaelrey@gmail.com">Email Michael</a></li>
           <li><a href="https://github.com/KhelProgramming" target="_blank" rel="noreferrer">GitHub · KhelProgramming</a></li>
-          <li><a href="?view=portfolio#resume" target="_blank" rel="noreferrer">View résumé</a></li>
-          <li><a href="?view=portfolio#work" target="_blank" rel="noreferrer">Selected work</a></li>
+          <li><a href="https://www.linkedin.com/in/michael-rey-belga-958404353/" target="_blank" rel="noreferrer">LinkedIn</a></li>
+          <li><a href={resumeUrl} target="_blank" rel="noreferrer">View résumé (PDF)</a></li>
         </ul>
       </div>
     </DesktopWindow>
@@ -67,11 +45,7 @@ export function CreditsView(props) {
           ))}
         </dl>
         <h3>Artwork and sound</h3>
-        <p>
-          Forest wallpaper by{' '}
-          <a href="https://unsplash.com/photos/AaqQLWm9UKE" target="_blank" rel="noreferrer">Yulya F on Unsplash</a>.
-          {' '}Room ambience, music, and arcade cues are synthesized in the browser.
-        </p>
+        <p>Forest wallpaper by <a href="https://unsplash.com/photos/AaqQLWm9UKE" target="_blank" rel="noreferrer">Yulya F on Unsplash</a>. Room ambience, music, and arcade cues are synthesized in the browser.</p>
       </div>
     </DesktopWindow>
   );
