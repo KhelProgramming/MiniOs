@@ -1,5 +1,6 @@
 import { PROJECTS } from './config';
 import branchSource from './arcade-media/branch.webp';
+import branchTerminal from './media/branch-terminal.webp';
 
 const caseStudies = [
   {
@@ -8,14 +9,7 @@ const caseStudies = [
     "title": "ALECO Attendance",
     "type": "Computer vision · Internship",
     "summary": "Two cameras feed an attendance system that records when enrolled personnel arrive and leave.",
-    "stack": [
-      "Python",
-      "Flask",
-      "InsightFace",
-      "Node.js",
-      "PostgreSQL",
-      "React"
-    ],
+    "stack": ["Python", "Flask", "InsightFace", "Node.js", "PostgreSQL", "React"],
     "points": [
       [
         "What I built",
@@ -38,11 +32,7 @@ const caseStudies = [
     "title": "Touch",
     "type": "Machine learning · Input tools",
     "summary": "Control the mouse and an on-screen keyboard with hand gestures tracked by a webcam.",
-    "stack": [
-      "Python",
-      "MediaPipe",
-      "MLP"
-    ],
+    "stack": ["Python", "MediaPipe", "MLP"],
     "points": [
       [
         "From landmarks to input",
@@ -54,7 +44,7 @@ const caseStudies = [
       ],
       [
         "Try it",
-        "The repository includes setup instructions and a tester configuration. The pinch illustration shows the gesture used for a left click."
+        "The repository includes setup instructions and a tester configuration. The in-app gesture guide illustrates the pinch used for a left click."
       ]
     ],
     "repo": "https://github.com/KhelProgramming/Touch-Final"
@@ -65,10 +55,7 @@ const caseStudies = [
     "title": "QuickMartPOS",
     "type": "Desktop software · Retail",
     "summary": "A cash-only point of sale that takes a cashier from a barcode scan through checkout and receipt.",
-    "stack": [
-      "Java Swing",
-      "MySQL"
-    ],
+    "stack": ["Java Swing", "MySQL"],
     "points": [
       [
         "Workflow",
@@ -87,12 +74,7 @@ const caseStudies = [
     "title": "Between Deadlines",
     "type": "3D web · Build notes",
     "summary": "A 3D version of my desk, with a desktop inside the monitor and a pixel-art arcade for my work.",
-    "stack": [
-      "React",
-      "Three.js",
-      "React Three Fiber",
-      "CSS3D"
-    ],
+    "stack": ["React", "Three.js", "React Three Fiber", "CSS3D"],
     "points": [
       [
         "Camera",
@@ -114,11 +96,7 @@ const caseStudies = [
     "title": "Branch Manager",
     "type": "Early work · First-year C",
     "summary": "My first-year final project, a terminal program for managing store branches, stock, budgets, and expenses.",
-    "stack": [
-      "C",
-      "Linked lists",
-      "CSV"
-    ],
+    "stack": ["C", "Linked lists", "CSV"],
     "points": [
       [
         "What I learned",
@@ -137,6 +115,9 @@ export const ALECO_FLOW = [
 
 export const arcadeProjects = caseStudies.map(study => {
   const project = PROJECTS.find(item => item.id === study.id);
-  const images = project?.images ?? [{ src: branchSource, label: 'Source excerpt', alt: 'Linked-list struct from tryhard.c' }];
+  const images = project?.images ?? [
+    { src: branchTerminal, label: 'Terminal output', alt: 'Branch Manager’s main menu and branch budgets from a run with sample data' },
+    { src: branchSource, label: 'Source excerpt', alt: 'Linked-list struct from tryhard.c' },
+  ];
   return { ...project, ...study, images };
 });
