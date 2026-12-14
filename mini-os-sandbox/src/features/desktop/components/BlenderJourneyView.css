@@ -1,0 +1,67 @@
+.blender-edit-bay {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: clamp(17px, 3.2vw, 32px);
+  background: #1b2529;
+  color: #f4eddf;
+  scrollbar-width: thin;
+  scrollbar-color: #8ab2a3 #263735;
+}
+
+.edit-bay-story {
+  max-width: 680px;
+  margin-inline: auto;
+}
+
+.edit-bay-header {
+  margin-bottom: clamp(16px, 3vw, 25px);
+  padding-bottom: 13px;
+  border-bottom: 1px solid #5e7470;
+}
+
+.edit-bay-header h2 {
+  margin: 0;
+  font: 700 clamp(32px, 5.5vw, 56px)/.95 'MiniOS Condensed', 'Arial Narrow', sans-serif;
+}
+
+.edit-bay-chapter > p {
+  max-width: 65ch;
+  color: #d8e3d9;
+  font-size: clamp(13px, 1.8vw, 16px);
+  line-height: 1.6;
+}
+
+.edit-bay-chapter + .edit-bay-chapter {
+  margin-top: clamp(24px, 5vw, 42px);
+}
+
+.edit-bay-chapter h3 {
+  margin-bottom: 8px;
+  font-size: clamp(19px, 3.5vw, 28px);
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.edit-bay-monitor {
+  margin: 14px 0 0;
+}
+
+.edit-bay-monitor img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 8 / 5;
+  border: 1px solid #5e7470;
+  border-radius: 5px;
+  background: #151d21;
+}
+
+.edit-bay-monitor figcaption {
+  margin-top: 8px;
+  text-align: center;
+  color: #b9ccc1;
+  font-size: 12px;
+  line-height: 1.5;
+}
