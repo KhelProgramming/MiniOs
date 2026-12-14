@@ -344,20 +344,6 @@
 .explorer-window-actions button:hover { background: var(--shell-hover); }
 .explorer-window-actions .explorer-close:hover { color: #fff; background: #b93238; }
 
-.desktop-app-content { min-height: 0; overflow: auto; padding: clamp(16px, 4vw, 28px); }
-.desktop-app-content h2 { margin-bottom: 14px; font-size: 19px; font-weight: 650; letter-spacing: -.02em; }
-.desktop-credit-list { display: grid; gap: 9px; }
-.desktop-credit-list div { display: grid; grid-template-columns: minmax(85px, 24%) 1fr; gap: 10px; }
-.desktop-credit-list dt { font-weight: 600; }
-.desktop-credit-list a { color: var(--shell-accent); text-decoration: underline; }
-.desktop-info { line-height: 1.5; overscroll-behavior: contain; }
-.desktop-info h3 { margin: 15px 0 7px; font-weight: 650; }
-.desktop-info a { color: var(--shell-accent); text-decoration: underline; text-underline-offset: 2px; }
-.desktop-info-links { display: grid; gap: 8px; margin-top: 13px; }
-@media (max-width: 550px) {
-  .desktop-info .desktop-credit-list div { grid-template-columns: minmax(0, 1fr); gap: 1px; }
-}
-
 @media (max-width: 780px) {
   .explorer-window { --window-width: calc(100% - 18px); --window-height: calc(100% - 16px); }
 }
@@ -417,84 +403,4 @@
 
 @media (max-width: 500px) {
   .shell-clock-button time span { font-size: 10px; }
-}
-
-.desktop-contact-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  min-height: 25px;
-}
-
-.desktop-contact-link svg {
-  width: 17px;
-  height: 17px;
-}
-
-.blender-journey {
-  background: #f7f8fa;
-  color: #182438;
-  overscroll-behavior: contain;
-}
-
-.blender-journey-story {
-  max-width: 780px;
-  margin-inline: auto;
-  padding-bottom: 16px;
-}
-
-.blender-journey-story header {
-  padding-bottom: 24px;
-  border-bottom: 1px solid #d0d8e2;
-}
-
-.blender-journey-story header h2 {
-  margin-bottom: 8px;
-  font: 500 clamp(26px, 4vw, 38px)/1.14 Georgia, serif;
-}
-
-.blender-journey-story section {
-  margin-top: 26px;
-}
-
-.blender-journey-story h3 {
-  margin-bottom: 7px;
-  font-size: 19px;
-  font-weight: 700;
-}
-
-.blender-journey-story p {
-  max-width: 65ch;
-  color: #354258;
-  line-height: 1.65;
-}
-
-.blender-journey-story figure {
-  margin: 15px 0 0;
-}
-
-.blender-journey-story img {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 8 / 5;
-  border: 1px solid #c1cbdb;
-  border-radius: 7px;
-  background: #25272d;
-}
-
-.blender-journey-story figcaption {
-  margin-top: 7px;
-  color: #354258;
-  font-size: 12px;
-  line-height: 1.45;
-}
-
-.blender-journey-motion {
-  min-height: 32px;
-  margin-top: 9px;
-  color: var(--shell-accent);
-  cursor: pointer;
-  text-decoration: underline;
-  text-underline-offset: 3px;
 }
