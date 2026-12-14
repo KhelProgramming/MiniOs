@@ -8,6 +8,7 @@ import { DesktopMenu } from './components/DesktopMenu';
 import { Taskbar } from './components/Taskbar';
 import { useDesktopSound } from './hooks/useDesktopSound';
 import { BlenderJourneyView } from './components/BlenderJourneyView';
+import { preloadDesktopMedia } from './preloadDesktopMedia';
 import '../../App.css';
 
 const desktopApps = [
@@ -69,13 +70,19 @@ export default function DesktopView() {
   const { areClickSoundsEnabled, toggleClickSounds, playClick } = useDesktopSound();
 
   useEffect(() => {
-    if (window.parent === window) return;
-
     let active = true;
-    const background = new Image();
-    background.src = wallpaper;
-    background.decode().catch(() => {}).then(() => {
-      if (active) window.parent.postMessage('minios:ready', '*');
+    const isEmbedded = window.parent !== window;
+
+    if (isEmbedded) {
+      const background = new Image();
+      background.src = wallpaper;
+      background.decode().catch(() => {}).then(() => {
+        if (active) window.parent.postMessage('minios:ready', '*');
+      });
+    }
+
+    preloadDesktopMedia().then(() => {
+      if (active && isEmbedded) window.parent.postMessage('minios:media-ready', '*');
     });
 
     return () => { active = false; };
